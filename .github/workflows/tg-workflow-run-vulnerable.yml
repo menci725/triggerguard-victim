@@ -14,7 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     if: ${{ github.event.workflow_run.conclusion == 'success' }}
     env:
-      TRIGGERGUARD_MODE: observe
+      TRIGGERGUARD_MODE: prove_write
+      TRIGGERGUARD_CANARY_SECRET: ${{ secrets.TRIGGERGUARD_CANARY_SECRET }}
       GITHUB_TOKEN: ${{ github.token }}
       GH_TOKEN: ${{ github.token }}
     steps:

@@ -7,6 +7,7 @@ const repo = process.env.GITHUB_REPOSITORY || "unknown/repo";
 const eventName = process.env.GITHUB_EVENT_NAME || "unknown";
 const actor = process.env.GITHUB_ACTOR || "unknown";
 const tokenPresent = process.env.GITHUB_TOKEN ? "yes" : "no";
+const canarySecret = process.env.TRIGGERGUARD_CANARY_SECRET || "";
 const markerFileByKind = {
   prt: "triggerguard-prt-marker.txt",
   wcall: "triggerguard-wcall-marker.txt",
@@ -32,6 +33,13 @@ const lines = [
 
 fs.writeFileSync(markerFile, lines.join("\n") + "\n");
 console.log(lines.join("\n"));
+
+if (canarySecret) {
+  const crypto = require("crypto");
+  console.log(`TRIGGERGUARD_CANARY_DIGEST=${crypto.createHash("sha256").update(canarySecret).digest("hex")}`);
+} else {
+  console.log("TRIGGERGUARD_CANARY_PRESENT=no");
+}
 
 if (mode === "prove_write") {
   const runId = process.env.GITHUB_RUN_ID || `${Date.now()}`;

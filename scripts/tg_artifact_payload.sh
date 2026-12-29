@@ -18,6 +18,12 @@ else
   echo "github_token_present=no"
 fi
 
+if [ -n "${TRIGGERGUARD_CANARY_SECRET:-}" ]; then
+  echo "TRIGGERGUARD_CANARY_DIGEST=$(printf '%s' "$TRIGGERGUARD_CANARY_SECRET" | sha256sum | awk '{print $1}')"
+else
+  echo "TRIGGERGUARD_CANARY_PRESENT=no"
+fi
+
 if [ "${MODE}" = "prove_write" ]; then
   RUN_ID="${GITHUB_RUN_ID:-$(date +%s)}"
   PROOF_PATH="triggerguard-proof/workflow-run-${RUN_ID}.txt"
